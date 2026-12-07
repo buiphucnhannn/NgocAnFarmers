@@ -212,23 +212,18 @@ export default function Header() {
               </Suspense>
             </nav>
 
-            <div className="flex items-center gap-1 justify-self-end">
+            {/* Cụm phải: máy tính = nút Tư vấn + giỏ hàng; điện thoại = (gọi) + giỏ hàng + menu.
+                Nút cuối lùi ra mép (-mr) để biểu tượng thẳng hàng với mép phải nội dung trang */}
+            <div className="flex items-center gap-1 justify-self-end lg:gap-2.5">
               {/* Nút tư vấn riêng ở cụm phải (mở popup) — viền mảnh theo màu chữ header */}
               <button
                 type="button"
                 data-consult
-                className="mr-2 hidden h-9 items-center gap-2 rounded-full border border-(--hdr-fg)/25 px-4 text-[13.5px] font-semibold text-(--hdr-fg) transition-colors duration-300 hover:border-(--hdr-active) hover:text-(--hdr-active) lg:inline-flex"
+                className="hidden h-10 items-center gap-2 rounded-full border border-(--hdr-fg)/25 px-4 text-[13.5px] font-semibold text-(--hdr-fg) transition-colors duration-300 hover:border-(--hdr-active) hover:text-(--hdr-active) lg:inline-flex"
               >
                 <Icon name="chat" className="size-4" />
                 Tư vấn
               </button>
-              <Link
-                href="/san-pham"
-                aria-label="Tìm sản phẩm"
-                className="flex size-11 items-center justify-center rounded-full text-(--hdr-fg) transition-colors hover:bg-(--hdr-fg)/10"
-              >
-                <Icon name="search" />
-              </Link>
               <a
                 href={`tel:${SITE.contact.phone}`}
                 aria-label="Gọi cửa hàng"
@@ -240,7 +235,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setDrawerOpen(true)}
                 aria-label={`Giỏ hàng (${count} sản phẩm)`}
-                className="relative flex size-11 items-center justify-center rounded-full text-(--hdr-fg) transition-colors hover:bg-(--hdr-fg)/10"
+                className="relative flex size-11 items-center justify-center rounded-full text-(--hdr-fg) transition-colors hover:bg-(--hdr-fg)/10 lg:-mr-2.5"
               >
                 <Icon name="cart" />
                 {ready && count > 0 && (
@@ -253,7 +248,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Mở menu"
-                className="flex size-11 items-center justify-center rounded-full text-(--hdr-fg) hover:bg-(--hdr-fg)/10 lg:hidden"
+                className="-mr-2.5 flex size-11 items-center justify-center rounded-full text-(--hdr-fg) transition-colors hover:bg-(--hdr-fg)/10 lg:hidden"
               >
                 <Icon name="menu" />
               </button>
