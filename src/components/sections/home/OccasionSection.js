@@ -45,7 +45,8 @@ export default function OccasionSection() {
                 return (
                   <Reveal as="li" key={o.slug} delay={i * 60}>
                     <Link
-                      href={`/san-pham?dip=${o.slug}`}
+                      href={`/san-pham?dip=${o.slug}#shop-grid`}
+                      scroll={false}
                       className="group flex items-center gap-3 border-b border-cream/15 py-3 transition-colors hover:border-sand"
                     >
                       {/* Một dòng: tên dịp · (ngày) số mẫu · mũi tên */}

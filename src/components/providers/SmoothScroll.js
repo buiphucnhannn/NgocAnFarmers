@@ -81,7 +81,9 @@ function ScrollEffects() {
   useEffect(() => {
     if (!lenis) return;
     lenis.scrollTo(0, { immediate: true, force: true });
-    const id = window.location.hash.slice(1);
+    // URL có bộ lọc (?dip= / ?gia= / ?q=) mà không kèm #… → vẫn trượt xuống lưới sản phẩm
+    const hasFilter = /[?&](dip|gia|q)=/.test(window.location.search);
+    const id = window.location.hash.slice(1) || (hasFilter ? "shop-grid" : "");
     if (!id) return;
     // Đích có thể chưa có trong DOM (phần đang tải / Suspense) → chờ tối đa ~3s rồi mới trượt
     let t;
